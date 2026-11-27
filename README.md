@@ -1,1 +1,65 @@
 # melon-analyst
+
+Analisis deret waktu (time series) kerapatan net pada buah melon, dari data aplikasi Melon Segmenter. Pengambilan foto dilakukan 27 Oktober sampai 27 November 2026 pada 52 ID plot (`R01-01` sampai `R05-08`, `RX-01` sampai `RX-09`; ID dengan posisi diberi akhiran `_atas` atau `_bawah`).
+
+## Isi repo
+
+```
+notebooks/
+  plot_per_id.ipynb          grafik time series per ID, light vs dark
+  lengkapi_polaritas.ipynb   render ulang polaritas yang belum ada (butuh data lokal, lihat di bawah)
+data/
+  density_log.csv                 log asli dari aplikasi
+  density_timeseries.csv          log yang sama, ID diseragamkan dan diurutkan per ID lalu waktu
+  timeseries_dua_polaritas.csv    hasil akhir: tiap pengambilan punya baris light dan dark
+  validasi_port_vs_aplikasi.csv   selisih angka render ulang Python terhadap aplikasi
+```
+
+## Latar belakang: polaritas
+
+Aplikasi menganalisis tiap foto dengan **satu** polaritas:
+
+| Tanggal | Polaritas aplikasi |
+| --- | --- |
+| 27 Okt sampai 4 Nov | `light` (net lebih terang dari kulit) |
+| 6 Nov sampai 27 Nov | `dark` (net lebih gelap dari kulit) |
+
+Karena polaritas berganti di tengah pengamatan, deret waktu dari log aplikasi tidak bisa dibandingkan langsung. `lengkapi_polaritas.ipynb` melengkapinya: polaritas yang belum ada dirender ulang dari cutout hasil segmentasi (`*_segmented.png`). Polaritas yang sudah ada di aplikasi dipakai apa adanya dan tidak dirender ulang. Hasilnya, setiap ID punya deret waktu lengkap untuk `light` dan untuk `dark`.
+
+## Kolom `timeseries_dua_polaritas.csv`
+
+| Kolom | Arti |
+| --- | --- |
+| `id` | ID plot |
+| `tanggal`, `jam` | waktu pengambilan (jam dalam format `HHMMSS`) |
+| `hst` | hari setelah tanam, mis. `HST59` |
+| `stem` | awalan nama berkas gambar pengambilan tersebut |
+| `polaritas` | `light` atau `dark` |
+| `sumber` | `aplikasi` (angka dari aplikasi) atau `python` (hasil render ulang) |
+| `node_count`, `pruned_edge_count` | jumlah node dan sisi graf GNG setelah pemangkasan |
+| `roi_area_px` | luas area analisis (piksel) |
+| `branch_density`, `length_density` | kerapatan cabang dan panjang net |
+| `data_fraction_of_roi` | porsi ROI yang ditandai sebagai net |
+| `stroke_width_px` | lebar garis net (piksel) |
+| `d_eq` | diameter ekuivalen hasil normalisasi (piksel) |
+| `mean_l`, `mean_a`, `mean_b` | rata-rata warna Lab |
+
+HST untuk pengambilan 27 sampai 30 Okt dihitung dari tanggal (1 per hari, patokan 2 Nov: HST 48 untuk R01 sampai R04 dan HST 80 untuk RX dan R05). R05 dianggap kelompok RX.
+
+## Menjalankan notebook plot
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install pandas matplotlib jupyterlab
+jupyter lab notebooks/plot_per_id.ipynb
+```
+
+Notebook bisa dijalankan dari root repo atau dari `notebooks/`. Grafik per ID disimpan di `plots/<ID>.png`.
+
+## Catatan akurasi
+
+Deret tiap polaritas mencampur angka aplikasi dan angka Python. Pada 60 foto acak (polaritas yang sama), median selisih mutlak angka Python terhadap aplikasi: `length_density` 1,3%, `stroke_width_px` 1,3%, `branch_density` 3,5% (persentil 90: 7,5%), `data_fraction_of_roi` dan warna Lab di bawah 0,05%. `branch_density` paling kasar karena berupa hitungan diskret, jadi `length_density` lebih aman sebagai metrik utama. Gunakan kolom `sumber` untuk memisahkan keduanya bila perlu. Rinciannya ada di `data/validasi_port_vs_aplikasi.csv`.
+
+## Tentang `lengkapi_polaritas.ipynb`
+
+Notebook ini membaca gambar cutout dari folder `TimeSeries/` dan memakai modul `netdensity.py` (port Python dari analisis net aplikasi). Keduanya tidak ada di repo ini, jadi notebook tersebut didokumentasikan sebagai cara data dibuat, bukan untuk dijalankan ulang langsung dari repo. Berkas uji coba tanpa ID (`melon-1`) dan salinan `(1)` tidak diikutkan.
