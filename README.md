@@ -14,6 +14,7 @@ data/
   density_timeseries.csv          log yang sama, ID diseragamkan dan diurutkan per ID lalu waktu
   timeseries_dua_polaritas.csv    hasil akhir: tiap pengambilan punya baris light dan dark
   validasi_port_vs_aplikasi.csv   selisih angka render ulang Python terhadap aplikasi
+  rasio_corak_celah.csv           rasio light/dark pada data_fraction per pengambilan (dibuat plot_per_id.ipynb)
 ```
 
 ## Latar belakang: polaritas
@@ -26,6 +27,13 @@ Aplikasi menganalisis tiap foto dengan **satu** polaritas:
 | 6 Nov sampai 27 Nov | `dark` (net lebih gelap dari kulit) |
 
 Karena polaritas berganti di tengah pengamatan, deret waktu dari log aplikasi tidak bisa dibandingkan langsung. `lengkapi_polaritas.ipynb` melengkapinya: polaritas yang belum ada dirender ulang dari cutout hasil segmentasi (`*_segmented.png`). Polaritas yang sudah ada di aplikasi dipakai apa adanya dan tidak dirender ulang. Hasilnya, setiap ID punya deret waktu lengkap untuk `light` dan untuk `dark`.
+
+## Makna kedua polaritas
+
+- `light` mengukur **corak**: kepadatan net itu sendiri.
+- `dark` mengukur **celah** di antara corak.
+
+Porsi area keduanya hampir saling melengkapi (`data_fraction_of_roi` light + dark bernilai median 0,91), jadi keduanya dua ukuran berbeda dari struktur yang sama, bukan satu ukuran dengan dua versi. Akibatnya `stroke_width_px` pada `dark` menurun seiring waktu (celah menyempit) sementara pada `light` hampir tetap. `rasio_corak_celah` (`light / dark` pada `data_fraction_of_roi`) naik bila corak makin rapat dibanding celah.
 
 ## Kolom `timeseries_dua_polaritas.csv`
 
