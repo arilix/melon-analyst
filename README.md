@@ -5,6 +5,7 @@ Analisis deret waktu (time series) kerapatan net pada buah melon, dari data apli
 ## Isi repo
 
 ```
+netdensity.py                port Python analisis net (NetDensityAnalyzer + DBL-GNG), dipakai lengkapi_polaritas
 notebooks/
   plot_per_id.ipynb          grafik time series per ID, light vs dark
   lengkapi_polaritas.ipynb   render ulang polaritas yang belum ada (butuh data lokal, lihat di bawah)
@@ -51,6 +52,8 @@ HST untuk pengambilan 27 sampai 30 Okt dihitung dari tanggal (1 per hari, patoka
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install pandas matplotlib jupyterlab
+# tambahan hanya untuk lengkapi_polaritas.ipynb:
+pip install numpy scipy numba pillow
 jupyter lab notebooks/plot_per_id.ipynb
 ```
 
@@ -62,4 +65,4 @@ Deret tiap polaritas mencampur angka aplikasi dan angka Python. Pada 60 foto aca
 
 ## Tentang `lengkapi_polaritas.ipynb`
 
-Notebook ini membaca gambar cutout dari folder `TimeSeries/` dan memakai modul `netdensity.py` (port Python dari analisis net aplikasi). Keduanya tidak ada di repo ini, jadi notebook tersebut didokumentasikan sebagai cara data dibuat, bukan untuk dijalankan ulang langsung dari repo. Berkas uji coba tanpa ID (`melon-1`) dan salinan `(1)` tidak diikutkan.
+Notebook ini memakai `netdensity.py` (port Python dari analisis net aplikasi, ada di repo ini) dan membaca gambar cutout dari folder `TimeSeries/`. Folder gambar itu tidak ada di repo (ukurannya sekitar 7 GB), jadi notebook ini mendokumentasikan cara data dibuat dan hanya bisa dijalankan ulang jika folder `TimeSeries/` tersedia di root. Dependensi tambahan: `numpy`, `scipy`, `numba`, `pillow`. Berkas uji coba tanpa ID (`melon-1`) dan salinan `(1)` tidak diikutkan.
