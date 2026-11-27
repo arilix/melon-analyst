@@ -6,6 +6,8 @@ Analisis deret waktu (time series) kerapatan net pada buah melon, dari data apli
 
 ```
 netdensity.py                port Python analisis net (NetDensityAnalyzer + DBL-GNG), dipakai lengkapi_polaritas
+fokus_id/                    satu notebook fokus per ID (52), mis. R04-02_atas_fokus.ipynb
+fokus_kelompok/              satu notebook fokus per kelompok (R01, R02, R03, R04, R05, RX)
 notebooks/
   plot_per_id.ipynb          grafik time series per ID, light vs dark
   lengkapi_polaritas.ipynb   render ulang polaritas yang belum ada (butuh data lokal, lihat di bawah)
@@ -54,6 +56,15 @@ Porsi area keduanya hampir saling melengkapi (`data_fraction_of_roi` light + dar
 | `mean_l`, `mean_a`, `mean_b` | rata-rata warna Lab |
 
 HST untuk pengambilan 27 sampai 30 Okt dihitung dari tanggal (1 per hari, patokan 2 Nov: HST 48 untuk R01 sampai R04 dan HST 80 untuk RX dan R05). R05 dianggap kelompok RX.
+
+## Notebook fokus
+
+- `fokus_id/<ID>_fokus.ipynb`: tabel ringkas, time series `light` vs `dark`, rasio corak/celah, perubahan relatif, dan galeri foto untuk satu ID.
+- `fokus_kelompok/<kelompok>_fokus.ipynb`: rata-rata kelompok, semua ID per metrik, rasio corak/celah, perubahan awal ke akhir per ID, dan galeri foto terbaru tiap ID.
+
+Grafik dan tabelnya dibuat dari `data/timeseries_dua_polaritas.csv`, jadi bisa dijalankan dari repo. Bagian galeri membutuhkan folder foto `TimeSeries_Polaritas/` di root; foldernya tidak ada di repo, sehingga output galeri hanya disertakan untuk `R04-02_atas_fokus.ipynb` dan dikosongkan di notebook lain (galeri akan terisi bila dijalankan di komputer yang punya folder fotonya).
+
+Garis GNG hasil render Python memakai gaya aplikasi: garis merah dengan outline hitam, pengali ketebalan `THICKNESS = 1.3` di `lengkapi_polaritas.ipynb`.
 
 ## Menjalankan notebook plot
 
