@@ -1,0 +1,12 @@
+,median_selisih_pct,median_abs_pct,p90_abs_pct
+node_count,-0.1,0.25,0.69
+pruned_edge_count,0.21,0.86,1.69
+roi_area_px,0.08,0.08,0.11
+branch_density,0.2,3.48,7.48
+length_density,0.42,1.3,2.87
+data_fraction_of_roi,-0.0,0.02,0.06
+stroke_width_px,-0.43,1.26,2.82
+d_eq,0.0,0.0,0.0
+mean_l,-0.0,0.0,0.01
+mean_a,0.0,0.02,0.04
+mean_b,-0.0,0.0,0.01
