@@ -5,16 +5,17 @@ Analisis deret waktu (time series) kerapatan net pada buah melon, dari data apli
 ## Isi repo
 
 ```
+requirements.txt             versi paket Python yang dipakai
 netdensity.py                port Python analisis net (NetDensityAnalyzer + DBL-GNG), dipakai lengkapi_polaritas
 fokus_id/                    satu notebook fokus per ID (52), mis. R04-02_atas_fokus.ipynb
 fokus_kelompok/              satu notebook fokus per kelompok (R01, R02, R03, R04, R05, RX)
 notebooks/
-  plot_per_id.ipynb          grafik time series per ID, light vs dark
+  plot_per_id.ipynb          grafik time series per ID (light vs dark), rasio corak/celah, dan perbandingan per kelompok
   lengkapi_polaritas.ipynb   render ulang polaritas yang belum ada (butuh data lokal, lihat di bawah)
 data/
-  density_log.csv                 log asli dari aplikasi
+  density_log.csv                 log dari aplikasi (364 baris; HST dilengkapi, tanpa data tanpa ID)
   density_timeseries.csv          log yang sama, ID diseragamkan dan diurutkan per ID lalu waktu
-  timeseries_dua_polaritas.csv    hasil akhir: tiap pengambilan punya baris light dan dark
+  timeseries_dua_polaritas.csv    hasil akhir: tiap pengambilan punya baris light dan dark (728 baris)
   validasi_port_vs_aplikasi.csv   selisih angka render ulang Python terhadap aplikasi
   rasio_corak_celah.csv           rasio light/dark pada data_fraction per pengambilan (dibuat plot_per_id.ipynb)
 ```
@@ -55,6 +56,8 @@ Porsi area keduanya hampir saling melengkapi (`data_fraction_of_roi` light + dar
 | `d_eq` | diameter ekuivalen hasil normalisasi (piksel) |
 | `mean_l`, `mean_a`, `mean_b` | rata-rata warna Lab |
 
+Koreksi data: pengambilan R04-02 pada 27 Nov pukul 13:50 (HST 73) semula tercatat sebagai `R4-02`, seharusnya `R04-02_atas`, dan sudah dikoreksi di semua berkas. Data uji coba tanpa ID dihapus.
+
 HST untuk pengambilan 27 sampai 30 Okt dihitung dari tanggal (1 per hari, patokan 2 Nov: HST 48 untuk R01 sampai R04 dan HST 80 untuk RX dan R05). R05 dianggap kelompok RX.
 
 ## Notebook fokus
@@ -66,17 +69,18 @@ Grafik dan tabelnya dibuat dari `data/timeseries_dua_polaritas.csv`, jadi bisa d
 
 Garis GNG hasil render Python memakai gaya aplikasi: garis merah dengan outline hitam, pengali ketebalan `THICKNESS = 1.3` di `lengkapi_polaritas.ipynb`.
 
-## Menjalankan notebook plot
+## Menjalankan notebook
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install pandas matplotlib jupyterlab
-# tambahan hanya untuk lengkapi_polaritas.ipynb:
-pip install numpy scipy numba pillow
-jupyter lab notebooks/plot_per_id.ipynb
+pip install -r requirements.txt
+python -m ipykernel install --user --name melon --display-name "Python (melon)"
+jupyter lab
 ```
 
-Notebook bisa dijalankan dari root repo atau dari `notebooks/`. Grafik per ID disimpan di `plots/<ID>.png`.
+- `notebooks/plot_per_id.ipynb`, `fokus_id/*.ipynb`, dan `fokus_kelompok/*.ipynb` membaca `data/timeseries_dua_polaritas.csv` dan bisa dijalankan dari root repo atau dari foldernya sendiri.
+- `plot_per_id.ipynb` menyimpan grafik ke `plots/<ID>.png`, `plots/rasio/`, dan `plots/kelompok/` (folder `plots/` tidak ikut repo, dibuat saat notebook dijalankan).
+- `lengkapi_polaritas.ipynb` hanya bisa dijalankan bila folder foto tersedia (lihat bagian terakhir).
 
 ## Catatan akurasi
 
@@ -84,4 +88,4 @@ Deret tiap polaritas mencampur angka aplikasi dan angka Python. Pada 60 foto aca
 
 ## Tentang `lengkapi_polaritas.ipynb`
 
-Notebook ini memakai `netdensity.py` (port Python dari analisis net aplikasi, ada di repo ini) dan membaca gambar cutout dari folder `TimeSeries/`. Folder gambar itu tidak ada di repo (ukurannya sekitar 7 GB), jadi notebook ini mendokumentasikan cara data dibuat dan hanya bisa dijalankan ulang jika folder `TimeSeries/` tersedia di root. Dependensi tambahan: `numpy`, `scipy`, `numba`, `pillow`. Berkas uji coba tanpa ID (`melon-1`) dan salinan `(1)` tidak diikutkan.
+Notebook ini memakai `netdensity.py` (port Python dari analisis net aplikasi, ada di repo ini) dan membaca gambar cutout dari folder `TimeSeries/`. Folder gambar itu tidak ada di repo (ukurannya sekitar 7 GB), jadi notebook ini mendokumentasikan cara data dibuat dan hanya bisa dijalankan ulang jika folder `TimeSeries/` tersedia di root. Dependensinya (`numpy`, `scipy`, `numba`, `pillow`) sudah tercakup di `requirements.txt` kecuali `pillow`. Berkas uji coba tanpa ID (`melon-1`) dan salinan `(1)` tidak diikutkan.
