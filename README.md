@@ -66,7 +66,7 @@ HST untuk pengambilan 27 sampai 30 Okt dihitung dari tanggal (1 per hari, patoka
 - `fokus_id/<ID>_fokus.ipynb`: tabel ringkas, time series `light` vs `dark`, rasio corak/celah, perubahan relatif, dan galeri foto untuk satu ID.
 - `fokus_kelompok/<kelompok>_fokus.ipynb`: rata-rata kelompok, semua ID per metrik, rasio corak/celah, perubahan awal ke akhir per ID, dan galeri foto terbaru tiap ID.
 
-Grafik dan tabelnya dibuat dari `data/timeseries_dua_polaritas.csv`, jadi bisa dijalankan dari repo. Bagian galeri membutuhkan folder foto `TimeSeries_Polaritas/` di root; foldernya tidak ada di repo, sehingga output galeri hanya disertakan untuk `R04-02_atas_fokus.ipynb` dan dikosongkan di notebook lain (galeri akan terisi bila dijalankan di komputer yang punya folder fotonya).
+Grafik dan tabelnya dibuat dari `data/timeseries_dua_polaritas.csv`, jadi bisa dijalankan dari repo. Galeri foto (foto asli, cutout, GNG `light` dan `dark`) sudah ikut tersimpan di output semua notebook fokus, jadi langsung terlihat di GitHub tanpa menjalankan ulang. Menjalankan ulang galeri membutuhkan folder foto `TimeSeries_Polaritas/` di root, yang tidak ada di repo.
 
 Garis GNG hasil render Python memakai gaya aplikasi: garis merah dengan outline hitam, pengali ketebalan `THICKNESS = 1.3` di `lengkapi_polaritas.ipynb`.
 
