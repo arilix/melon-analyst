@@ -1,6 +1,6 @@
 # melon-analyst
 
-Analisis deret waktu (time series) kerapatan net pada buah melon, dari data aplikasi Melon Segmenter. Pengambilan foto dilakukan 27 Oktober sampai 27 November 2026 pada 52 ID plot (`R01-01` sampai `R05-08`, `RX-01` sampai `RX-09`; ID dengan posisi diberi akhiran `_atas` atau `_bawah`).
+Analisis deret waktu (time series) kerapatan net pada buah melon, dari data aplikasi Melon Segmenter. Pengambilan foto dilakukan 27 Oktober sampai 27 November 2026 pada 45 ID plot (`R01-01` sampai `R04-06`, `RX-01` sampai `RX-09`; ID dengan posisi diberi akhiran `_atas` atau `_bawah`).
 
 ## Isi repo
 
@@ -8,8 +8,8 @@ Analisis deret waktu (time series) kerapatan net pada buah melon, dari data apli
 LICENSE                      lisensi MIT
 requirements.txt             versi paket Python yang dipakai
 netdensity.py                port Python analisis net (NetDensityAnalyzer + DBL-GNG), dipakai lengkapi_polaritas
-fokus_id/                    satu notebook fokus per ID (52), mis. R04-02_atas_fokus.ipynb
-fokus_kelompok/              satu notebook fokus per kelompok (R01, R02, R03, R04, R05, RX)
+fokus_id/                    satu notebook fokus per ID (45), mis. R04-02_atas_fokus.ipynb
+fokus_kelompok/              satu notebook fokus per kelompok (R01, R02, R03, R04, RX)
 notebooks/
   plot_per_id.ipynb          grafik time series per ID (light vs dark), rasio corak/celah, dan perbandingan per kelompok
   lengkapi_polaritas.ipynb   render ulang polaritas yang belum ada (butuh data lokal, lihat di bawah)
@@ -57,9 +57,9 @@ Porsi area keduanya hampir saling melengkapi (`data_fraction_of_roi` light + dar
 | `d_eq` | diameter ekuivalen hasil normalisasi (piksel) |
 | `mean_l`, `mean_a`, `mean_b` | rata-rata warna Lab |
 
-Koreksi data: pengambilan R04-02 pada 27 Nov pukul 13:50 (HST 73) semula tercatat sebagai `R4-02`, seharusnya `R04-02_atas`, dan sudah dikoreksi di semua berkas. Data uji coba tanpa ID dihapus.
+Koreksi data: pengambilan R04-02 pada 27 Nov pukul 13:50 (HST 73) semula tercatat sebagai `R4-02`, seharusnya `R04-02_atas`, dan sudah dikoreksi di semua berkas. Data uji coba tanpa ID dihapus. Kelompok `R05` (30 Okt, `R5-01` sampai `R5-08`) ternyata RX, jadi diganti menjadi `RX-01` sampai `RX-08`.
 
-HST untuk pengambilan 27 sampai 30 Okt dihitung dari tanggal (1 per hari, patokan 2 Nov: HST 48 untuk R01 sampai R04 dan HST 80 untuk RX dan R05). R05 dianggap kelompok RX.
+HST untuk pengambilan 27 sampai 30 Okt dihitung dari tanggal (1 per hari, patokan 2 Nov: HST 48 untuk R01 sampai R04 dan HST 80 untuk RX). Pengambilan 30 Okt yang di aplikasi tercatat `R5-01` sampai `R5-08` sebenarnya kelompok RX, jadi diganti menjadi `RX-01` sampai `RX-08` (HST 77).
 
 ## Notebook fokus
 
