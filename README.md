@@ -5,6 +5,7 @@ Analisis deret waktu (time series) kerapatan net pada buah melon, dari data apli
 ## Isi repo
 
 ```
+LICENSE                      lisensi MIT
 requirements.txt             versi paket Python yang dipakai
 netdensity.py                port Python analisis net (NetDensityAnalyzer + DBL-GNG), dipakai lengkapi_polaritas
 fokus_id/                    satu notebook fokus per ID (52), mis. R04-02_atas_fokus.ipynb
@@ -89,3 +90,7 @@ Deret tiap polaritas mencampur angka aplikasi dan angka Python. Pada 60 foto aca
 ## Tentang `lengkapi_polaritas.ipynb`
 
 Notebook ini memakai `netdensity.py` (port Python dari analisis net aplikasi, ada di repo ini) dan membaca gambar cutout dari folder `TimeSeries/`. Folder gambar itu tidak ada di repo (ukurannya sekitar 7 GB), jadi notebook ini mendokumentasikan cara data dibuat dan hanya bisa dijalankan ulang jika folder `TimeSeries/` tersedia di root. Dependensinya (`numpy`, `scipy`, `numba`, `pillow`) sudah tercakup di `requirements.txt` (`numpy` dan `pillow` ikut terpasang bersama pandas dan matplotlib). Berkas uji coba tanpa ID (`melon-1`) dan salinan `(1)` tidak diikutkan.
+
+## Lisensi
+
+Dirilis di bawah [lisensi MIT](LICENSE).
